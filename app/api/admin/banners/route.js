@@ -15,10 +15,12 @@ export async function POST(req) {
   if (error) return Response.json({ error }, { status: 400 });
 
   const sql = await db();
+  // banner novo entra no fim da fila (a ordem se ajusta arrastando no painel)
   const [row] = await sql`
     INSERT INTO banners (title, alt, link_url, desktop_url, mobile_url, position, active, starts_at, ends_at)
     VALUES (${data.title}, ${data.alt}, ${data.link_url}, ${data.desktop_url}, ${data.mobile_url},
-            ${data.position}, ${data.active}, ${data.starts_at}, ${data.ends_at})
+            COALESCE((SELECT MAX(position) + 1 FROM banners), 0),
+            ${data.active}, ${data.starts_at}, ${data.ends_at})
     RETURNING *`;
   return Response.json({ banner: row }, { status: 201 });
 }

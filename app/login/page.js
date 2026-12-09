@@ -26,17 +26,22 @@ export default function Login() {
   return (
     <div className="login">
       <form className="card" onSubmit={submit}>
-        <h1>Painel de banners</h1>
-        <div>
-          <label htmlFor="u">Usuário</label>
-          <input id="u" name="username" type="text" autoComplete="username" required />
+        <div className="login-top">
+          <img className="login-logo" src="/logo-vertical.png" alt="Ultrimagem" />
+          <p>Painel de banners do site</p>
         </div>
-        <div>
-          <label htmlFor="p">Senha</label>
-          <input id="p" name="password" type="password" autoComplete="current-password" required />
+        <div className="login-body">
+          <div>
+            <label htmlFor="u">Usuário</label>
+            <input id="u" name="username" type="text" autoComplete="username" required />
+          </div>
+          <div>
+            <label htmlFor="p">Senha</label>
+            <input id="p" name="password" type="password" autoComplete="current-password" required />
+          </div>
+          <button disabled={busy}>{busy ? 'Entrando...' : 'Entrar'}</button>
+          {error && <p className="err">{error}</p>}
         </div>
-        <button disabled={busy}>{busy ? 'Entrando...' : 'Entrar'}</button>
-        {error && <p className="err">{error}</p>}
       </form>
     </div>
   );
